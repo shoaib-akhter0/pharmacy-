@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sehat Care Pharmacy — Tench Bazar, Rawalpindi</title>
+<meta name="description" content="Sehat Care Pharmacy in Mughlabad, Tench Bazar, Rawalpindi. Genuine medicines, licensed pharmacist, home delivery, WhatsApp ordering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-deep:#0B5E56;
+    --teal-darker:#083F3A;
+    --mint:#D9EDE4;
+    --paper:#F6FAF8;
+    --saffron:#E8A33D;
+    --saffron-dark:#C97F1E;
+    --ink:#153229;
+    --ink-soft:#3F5B52;
+    --rx-red:#C1443B;
+    --white:#FFFFFF;
+    --line:#CFE3DB;
+    --shadow: 0 12px 32px -12px rgba(11,94,86,0.28);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Manrope',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces',serif;
+    margin:0;
+    color:var(--teal-darker);
+    letter-spacing:-0.01em;
+  }
+  p{margin:0;line-height:1.65;color:var(--ink-soft);}
+  a{text-decoration:none;color:inherit;}
+  ul{margin:0;padding:0;list-style:none;}
+  img,svg{display:block;max-width:100%;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--teal-deep);font-weight:600;
+  }
+  .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--saffron);}
+  section{padding:88px 0;position:relative;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px 26px;border-radius:999px;font-weight:700;font-size:15px;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--saffron);color:var(--teal-darker);box-shadow:0 10px 24px -10px rgba(232,163,61,0.7);}
+  .btn-primary:hover{transform:translateY(-2px);background:var(--saffron-dark);}
+  .btn-outline{background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,0.55);}
+  .btn-outline:hover{background:rgba(255,255,255,0.12);}
+  .btn-ghost{background:var(--white);color:var(--teal-deep);border:1.5px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--teal-deep);}
+
+  /* ===== HEADER ===== */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    padding:18px 0;transition:all .3s ease;
+  }
+  header.scrolled{
+    padding:10px 0;background:rgba(246,250,248,0.92);backdrop-filter:blur(10px);
+    box-shadow:0 4px 24px -8px rgba(11,94,86,0.18);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;}
+  .logo{display:flex;align-items:center;gap:10px;}
+  .logo-mark{width:40px;height:40px;flex-shrink:0;}
+  .logo-text{font-family:'Fraunces',serif;font-weight:700;font-size:19px;color:var(--teal-darker);line-height:1.1;}
+  .logo-text span{display:block;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:10px;letter-spacing:.12em;color:var(--saffron-dark);text-transform:uppercase;}
+  header.scrolled .logo-text{color:var(--teal-darker);}
+  .nav-links{display:flex;align-items:center;gap:30px;}
+  .nav-links a{font-size:14.5px;font-weight:600;color:var(--teal-darker);position:relative;padding:4px 0;}
+  .nav-links a::after{content:"";position:absolute;bottom:-2px;left:0;width:0;height:2px;background:var(--saffron);transition:width .2s ease;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{display:flex;align-items:center;gap:12px;}
+  .cart-btn{
+    position:relative;width:44px;height:44px;border-radius:50%;background:var(--white);
+    border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;
+  }
+  .cart-count{
+    position:absolute;top:-4px;right:-4px;background:var(--rx-red);color:#fff;
+    font-size:10.5px;font-weight:700;width:19px;height:19px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;
+  }
+  .menu-toggle{display:none;width:40px;height:40px;align-items:center;justify-content:center;}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;padding:168px 0 100px;overflow:hidden;
+    background:
+      radial-gradient(120% 140% at 15% -10%, rgba(15,114,103,0.94) 0%, rgba(11,94,86,0.95) 42%, rgba(8,63,58,0.97) 100%),
+      url('https://commons.wikimedia.org/wiki/Special:FilePath/Wraysbury_Village_Pharmacy_2.jpg?width=1600') center 30% / cover no-repeat;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;opacity:0.10;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 38px, rgba(255,255,255,.5) 38px, rgba(255,255,255,.5) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 38px, rgba(255,255,255,.5) 38px, rgba(255,255,255,.5) 40px);
+    -webkit-mask-image:radial-gradient(circle at 75% 30%, black, transparent 60%);
+            mask-image:radial-gradient(circle at 75% 30%, black, transparent 60%);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:50px;align-items:center;position:relative;z-index:2;}
+  .hero h1{font-size:clamp(34px,4.6vw,56px);color:#fff;line-height:1.08;margin-top:18px;font-weight:600;}
+  .hero h1 em{font-style:normal;color:var(--saffron);}
+  .hero-sub{color:rgba(255,255,255,0.82);font-size:17px;max-width:480px;margin-top:18px;}
+  .hero-eyebrow{color:#EAD9B8;}
+  .hero-eyebrow::before{background:var(--saffron);}
+  .search-bar{
+    margin-top:32px;background:#fff;border-radius:16px;padding:8px;
+    display:flex;align-items:center;gap:8px;box-shadow:0 20px 40px -16px rgba(0,0,0,0.4);
+    max-width:480px;
+  }
+  .search-bar input{
+    flex:1;border:none;outline:none;padding:12px 8px 12px 14px;font-size:14.5px;
+    font-family:'Manrope',sans-serif;color:var(--ink);background:transparent;
+  }
+  .search-bar button{background:var(--teal-deep);color:#fff;border-radius:11px;padding:12px 20px;font-weight:700;font-size:14px;flex-shrink:0;}
+  .search-bar button:hover{background:var(--teal-darker);}
+  #search-suggest{max-width:480px;margin-top:6px;}
+  #search-suggest .sr-item{
+    background:rgba(255,255,255,0.98);padding:9px 14px;border-radius:10px;margin-top:6px;
+    font-size:13.5px;color:var(--ink);display:flex;justify-content:space-between;cursor:pointer;
+  }
+  #search-suggest .sr-item:hover{background:#fff;}
+  .hero-cta{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap;}
+  .hero-stats{display:flex;gap:28px;margin-top:40px;flex-wrap:wrap;}
+  .hero-stat b{display:block;font-family:'Fraunces',serif;font-size:24px;color:#fff;}
+  .hero-stat span{font-size:12.5px;color:rgba(255,255,255,0.68);font-family:'IBM Plex Mono',monospace;letter-spacing:.03em;}
+
+  .rx-card{
+    background:var(--paper);border-radius:22px;padding:30px 26px;position:relative;
+    box-shadow:0 40px 70px -30px rgba(0,0,0,0.55);
+    background-image:
+      linear-gradient(var(--paper), var(--paper)),
+      repeating-linear-gradient(180deg, transparent 0 24px, rgba(11,94,86,0.05) 24px 25px);
+    background-blend-mode:normal;
+    transform:rotate(1.5deg);
+  }
+  .rx-card::before{
+    content:"";position:absolute;left:-11px;top:24px;bottom:24px;width:22px;
+    background-image:radial-gradient(circle, var(--teal-darker) 5px, transparent 5.5px);
+    background-size:22px 22px;background-repeat:repeat-y;opacity:0.85;
+  }
+  .rx-top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1.5px dashed var(--line);padding-bottom:14px;margin-bottom:16px;}
+  .rx-top b{font-family:'Fraunces',serif;color:var(--teal-deep);font-size:18px;}
+  .rx-top span{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);}
+  .rx-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(207,227,219,0.7);}
+  .rx-row:last-child{border-bottom:none;}
+  .rx-icon{width:38px;height:38px;border-radius:10px;background:var(--mint);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .rx-row b{font-size:14px;color:var(--ink);display:block;}
+  .rx-row small{font-size:12px;color:var(--ink-soft);font-family:'IBM Plex Mono',monospace;}
+  .rx-badge{
+    position:absolute;top:-16px;right:26px;background:var(--saffron);color:var(--teal-darker);
+    font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;padding:8px 14px;
+    border-radius:999px;transform:rotate(-4deg);box-shadow:0 8px 18px -6px rgba(0,0,0,.4);
+  }
+
+  /* ===== TRUST STRIP ===== */
+  .trust-strip{background:var(--teal-darker);padding:0;}
+  .trust-inner{display:flex;justify-content:space-between;flex-wrap:wrap;padding:22px 0;gap:18px;}
+  .trust-item{display:flex;align-items:center;gap:10px;color:#fff;font-size:13.5px;font-weight:600;flex:1;min-width:200px;}
+  .trust-item svg{flex-shrink:0;width:22px;height:22px;color:var(--saffron);}
+
+  /* ===== SECTION HEADS ===== */
+  .sec-head{max-width:620px;margin-bottom:48px;}
+  .sec-head h2{font-size:clamp(28px,3.2vw,38px);margin-top:14px;font-weight:600;}
+  .sec-head p{margin-top:14px;font-size:16px;}
+
+  /* ===== SERVICES ===== */
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .svc-card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .svc-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:transparent;}
+  .svc-icon{width:52px;height:52px;border-radius:14px;background:var(--mint);display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
+  .svc-icon svg{width:26px;height:26px;color:var(--teal-deep);}
+  .svc-card h3{font-size:18px;font-weight:600;margin-bottom:8px;}
+  .svc-card p{font-size:14.5px;}
+
+  /* ===== PRODUCTS ===== */
+  .products{background:var(--mint);}
+  .filter-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px;}
+  .filter-chip{
+    padding:9px 18px;border-radius:999px;background:#fff;border:1.5px solid var(--line);
+    font-size:13.5px;font-weight:700;color:var(--ink-soft);transition:all .2s ease;
+  }
+  .filter-chip.active,.filter-chip:hover{background:var(--teal-deep);border-color:var(--teal-deep);color:#fff;}
+  .products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .prod-card{
+    background:#fff;border-radius:16px;padding:20px;text-align:left;
+    box-shadow:0 6px 18px -12px rgba(11,94,86,0.25);transition:transform .2s ease;
+  }
+  .prod-card:hover{transform:translateY(-4px);}
+  .prod-icon{
+    width:100%;height:120px;border-radius:12px;background:var(--paper);
+    display:flex;align-items:center;justify-content:center;margin-bottom:14px;
+    overflow:hidden;
+  }
+  .prod-icon img{width:100%;height:100%;object-fit:cover;display:block;}
+  .prod-card h4{font-size:14.5px;font-weight:700;color:var(--ink);font-family:'Manrope',sans-serif;}
+  .prod-card .cat-tag{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--saffron-dark);text-transform:uppercase;letter-spacing:.05em;}
+  .prod-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:14px;}
+  .prod-price{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:14px;color:var(--teal-darker);}
+  .add-btn{
+    width:34px;height:34px;border-radius:50%;background:var(--teal-deep);color:#fff;
+    font-size:19px;display:flex;align-items:center;justify-content:center;transition:background .2s ease, transform .2s ease;
+  }
+  .add-btn:hover{background:var(--saffron-dark);transform:scale(1.08);}
+  .add-btn.added{background:var(--saffron);}
+
+  /* ===== WHY US ===== */
+  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+  .why-list{display:flex;flex-direction:column;gap:22px;margin-top:26px;}
+  .why-item{display:flex;gap:16px;}
+  .why-num{
+    font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--saffron-dark);font-weight:700;
+    width:34px;height:34px;border-radius:50%;border:1.5px solid var(--saffron);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .why-item h4{font-size:15.5px;font-weight:700;margin-bottom:4px;font-family:'Manrope',sans-serif;color:var(--ink);}
+  .why-item p{font-size:14px;}
+  .why-visual{
+    background:var(--teal-deep);border-radius:24px;padding:40px;position:relative;overflow:hidden;
+    min-height:380px;display:flex;flex-direction:column;justify-content:center;
+  }
+  .why-visual::after{
+    content:"";position:absolute;width:280px;height:280px;border-radius:50%;
+    background:radial-gradient(circle, rgba(232,163,61,0.35), transparent 70%);
+    top:-80px;right:-80px;
+  }
+  .stat-block{display:grid;grid-template-columns:1fr 1fr;gap:26px;position:relative;z-index:2;}
+  .stat-block div b{font-family:'Fraunces',serif;font-size:38px;color:#fff;display:block;}
+  .stat-block div span{font-size:12.5px;color:rgba(255,255,255,0.75);font-family:'IBM Plex Mono',monospace;}
+
+  /* ===== LOCATION ===== */
+  .location-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:36px;align-items:stretch;}
+  .loc-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px;}
+  .loc-card h3{font-size:20px;font-weight:600;margin-bottom:16px;}
+  .loc-line{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);}
+  .loc-line:last-of-type{border-bottom:none;}
+  .loc-line svg{width:20px;height:20px;color:var(--saffron-dark);flex-shrink:0;margin-top:2px;}
+  .loc-line b{display:block;font-size:14px;color:var(--ink);margin-bottom:3px;}
+  .loc-line span{font-size:13.5px;color:var(--ink-soft);}
+  .loc-note{
+    margin-top:18px;background:var(--mint);border-radius:12px;padding:14px 16px;
+    font-size:13px;color:var(--teal-darker);display:flex;gap:10px;align-items:flex-start;
+  }
+  .map-frame{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:340px;box-shadow:var(--shadow);}
+  .map-frame iframe{width:100%;height:100%;min-height:340px;border:0;display:block;}
+  #status-pill{
+    display:inline-flex;align-items:center;gap:7px;font-family:'IBM Plex Mono',monospace;
+    font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;margin-bottom:16px;
+  }
+  #status-pill.open{background:#DFF4E8;color:#177245;}
+  #status-pill.closed{background:#FBE3E1;color:#A6362D;}
+  #status-pill i{width:7px;height:7px;border-radius:50%;background:currentColor;}
+
+  /* ===== TESTIMONIALS ===== */
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .testi-card{background:#fff;border-radius:var(--radius);padding:26px;border:1px solid var(--line);}
+  .testi-stars{color:var(--saffron-dark);font-size:14px;letter-spacing:2px;margin-bottom:12px;}
+  .testi-card p{font-size:14.5px;color:var(--ink);font-style:italic;}
+  .testi-who{display:flex;align-items:center;gap:10px;margin-top:16px;}
+  .testi-avatar{width:38px;height:38px;border-radius:50%;background:var(--teal-deep);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:600;}
+  .testi-who b{font-size:13.5px;display:block;color:var(--ink);}
+  .testi-who span{font-size:12px;color:var(--ink-soft);}
+
+  /* ===== ORDER / CONTACT ===== */
+  .order-section{background:var(--teal-darker);color:#fff;}
+  .order-section .eyebrow{color:#EAD9B8;}
+  .order-section .eyebrow::before{background:var(--saffron);}
+  .order-section h2{color:#fff;}
+  .order-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px;}
+  .order-form{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);border-radius:var(--radius);padding:30px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:12.5px;font-weight:700;color:#EAD9B8;margin-bottom:6px;font-family:'IBM Plex Mono',monospace;letter-spacing:.03em;}
+  .field input,.field textarea{
+    width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);
+    background:rgba(255,255,255,0.08);color:#fff;font-family:'Manrope',sans-serif;font-size:14px;outline:none;
+    transition:border-color .2s ease;
+  }
+  .field input::placeholder,.field textarea::placeholder{color:rgba(255,255,255,0.4);}
+  .field input:focus,.field textarea:focus{border-color:var(--saffron);}
+  .field textarea{resize:vertical;min-height:90px;}
+  .form-msg{font-size:13px;margin-top:10px;color:#EAD9B8;min-height:18px;}
+  .cart-panel{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;}
+  .cart-panel h3{color:#fff;font-size:18px;margin-bottom:14px;}
+  #cart-items{flex:1;min-height:120px;}
+  .cart-line{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,0.18);font-size:13.5px;}
+  .cart-line button{color:#EAD9B8;font-size:16px;}
+  .cart-empty{color:rgba(255,255,255,0.55);font-size:13.5px;padding:20px 0;text-align:center;}
+  .cart-total{display:flex;justify-content:space-between;padding-top:14px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:16px;color:#fff;}
+  .wa-btn{
+    margin-top:16px;width:100%;background:#25D366;color:#0B3B22;padding:14px;border-radius:12px;
+    font-weight:800;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:8px;
+    transition:transform .18s ease;
+  }
+  .wa-btn:hover{transform:translateY(-2px);}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--ink);color:rgba(255,255,255,0.7);padding:56px 0 24px;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,0.12);}
+  .foot-logo{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+  .foot-logo b{color:#fff;font-family:'Fraunces',serif;font-size:18px;}
+  footer h5{color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:.08em;font-family:'IBM Plex Mono',monospace;margin-bottom:16px;}
+  footer ul li{margin-bottom:10px;font-size:14px;}
+  footer ul li a:hover{color:var(--saffron);}
+  .foot-bottom{display:flex;justify-content:space-between;padding-top:22px;font-size:12.5px;flex-wrap:wrap;gap:10px;}
+  .socials{display:flex;gap:10px;}
+  .socials a{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;transition:background .2s ease;}
+  .socials a:hover{background:var(--saffron);color:var(--ink);}
+
+  .back-top{
+    position:fixed;bottom:26px;right:26px;width:48px;height:48px;border-radius:50%;
+    background:var(--teal-deep);color:#fff;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 24px -8px rgba(0,0,0,0.4);opacity:0;pointer-events:none;transform:translateY(10px);
+    transition:all .3s ease;z-index:900;
+  }
+  .back-top.show{opacity:1;pointer-events:auto;transform:translateY(0);}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1;transform:none;transition:none;}
+  }
+
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:2.5px solid var(--saffron);outline-offset:2px;
+  }
+
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .rx-card{max-width:420px;margin:0 auto;transform:none;}
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .products-grid{grid-template-columns:repeat(2,1fr);}
+    .why-grid{grid-template-columns:1fr;}
+    .location-grid{grid-template-columns:1fr;}
+    .order-grid{grid-template-columns:1fr;}
+    .testi-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:720px){
+    .nav-links{
+      position:fixed;top:0;right:0;height:100vh;width:min(78vw,320px);background:#fff;
+      flex-direction:column;align-items:flex-start;padding:100px 30px 30px;gap:26px;
+      box-shadow:-10px 0 30px rgba(0,0,0,0.15);transform:translateX(100%);transition:transform .3s ease;
+    }
+    .nav-links.open{transform:translateX(0);}
+    .menu-toggle{display:flex;}
+    .trust-inner{flex-direction:column;}
+    .services-grid{grid-template-columns:1fr;}
+    .products-grid{grid-template-columns:repeat(2,1fr);}
+    .foot-grid{grid-template-columns:1fr;gap:26px;}
+    section{padding:64px 0;}
+    .hero{padding-top:140px;}
+    .hero-cta{flex-direction:column;align-items:stretch;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header id="site-header">
+  <div class="wrap nav-inner">
+    <a href="#home" class="logo">
+      <svg class="logo-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="20" fill="#0B5E56"/>
+        <path d="M20 10V30M10 20H30" stroke="#E8A33D" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <span class="logo-text">Sehat Care<span>Pharmacy · Tench Bazar</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#products">Medicines</a>
+      <a href="#why">Why Us</a>
+      <a href="#location">Location</a>
+      <a href="#order">Order</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="cart-btn" id="cartToggle" aria-label="View cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B5E56" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <a href="#order" class="btn btn-primary" style="padding:11px 20px;font-size:13.5px;">Order Now</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B5E56" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow hero-eyebrow">Mughlabad · Tench Bazar · Rawalpindi</span>
+      <h1>Aap ki sehat,<br><em>hamari zimmedari.</em></h1>
+      <p class="hero-sub">Genuine medicines, a licensed pharmacist on the counter, and same-day delivery around Tench Bazar. Opposite Standard High School — we're the crossing everyone already knows.</p>
+
+      <div class="search-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3F5B52" stroke-width="2" style="margin-left:6px;flex-shrink:0;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="heroSearch" placeholder="Search medicines, e.g. Panadol, Vitamin C...">
+        <button id="heroSearchBtn">Search</button>
+      </div>
+      <div id="search-suggest"></div>
+
+      <div class="hero-cta">
+        <a href="#order" class="btn btn-primary">Order on WhatsApp</a>
+        <a href="tel:+923001234567" class="btn btn-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call Pharmacy
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat"><b>3,200+</b><span>SKUs IN STOCK</span></div>
+        <div class="hero-stat"><b>25 min</b><span>AVG. DELIVERY (LOCAL)</span></div>
+        <div class="hero-stat"><b>7 AM–1 AM</b><span>OPEN DAILY</span></div>
+      </div>
+    </div>
+
+    <div class="rx-card reveal in">
+      <div class="rx-badge">Rx VERIFIED</div>
+      <div class="rx-top">
+        <div>
+          <b>Sehat Care Pharmacy</b><br>
+          <span>Licensed Pharmacist On Duty</span>
+        </div>
+        <span>№ SC-0472</span>
+      </div>
+      <div class="rx-row">
+        <div class="rx-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B5E56" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <div><b>Genuine, sealed medicines</b><small>Sourced from authorized distributors only</small></div>
+      </div>
+      <div class="rx-row">
+        <div class="rx-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B5E56" stroke-width="2"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div>
+        <div><b>Free health check-ups</b><small>Blood pressure & sugar screening</small></div>
+      </div>
+      <div class="rx-row">
+        <div class="rx-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B5E56" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        <div><b>Home delivery in Tench Bazar</b><small>Order before 10 PM for same-day drop-off</small></div>
+      </div>
+      <div class="rx-row">
+        <div class="rx-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B5E56" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <div><b>Open 7 AM – 1 AM, every day</b><small>Including public holidays</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST STRIP ============ -->
+<div class="trust-strip">
+  <div class="wrap trust-inner">
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg>Licensed &amp; Registered Pharmacy</div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Home Delivery Across Tench Bazar</div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Open Daily, 7 AM – 1 AM</div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>WhatsApp Ordering</div>
+  </div>
+</div>
+
+<!-- ============ SERVICES ============ -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">What we offer</span>
+      <h2>Everything the counter usually handles — and a bit more.</h2>
+      <p>From prescriptions to a quick blood-pressure check, our team handles it the way a neighbourhood pharmacy should: fast, honest, and face-to-face when you need it.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="svc-card reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <h3>Prescription Medicines</h3>
+        <p>Hand over your doctor's slip and we'll match it exactly — brand or genuine substitute, your call.</p>
+      </div>
+
+      <div class="svc-card reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        <h3>Home Delivery</h3>
+        <p>Send a WhatsApp message or call — we deliver across Tench Bazar and Mughlabad, usually within 25–40 minutes.</p>
+      </div>
+
+      <div class="svc-card reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div>
+        <h3>BP &amp; Sugar Screening</h3>
+        <p>Free blood pressure and glucose checks at the counter — no appointment needed, just walk in.</p>
+      </div>
+
+      <div class="svc-card reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8L7 17M17 7l2.8-2.8"/></svg></div>
+        <h3>Health Consultation</h3>
+        <p>Not sure which syrup or ointment fits your symptoms? Ask our pharmacist before you buy anything.</p>
+      </div>
+
+      <div class="svc-card reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <h3>Baby &amp; Mother Care</h3>
+        <p>Formula milk, diapers, and prenatal essentials kept fully stocked — because these can't wait.</p>
+      </div>
+
+      <div class="svc-card reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l1.5 5.5L19 9l-5.5 1.5L12 16l-1.5-5.5L5 9l5.5-1.5z"/></svg></div>
+        <h3>First Aid &amp; Emergency</h3>
+        <p>Bandages, antiseptics, and emergency essentials available round the clock at the counter.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTS ============ -->
+<section id="products" class="products">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">In stock right now</span>
+      <h2>Browse categories, add what you need.</h2>
+      <p>Tap the <strong>+</strong> on anything you need — it queues into your order below, ready to send us on WhatsApp in one tap.</p>
+    </div>
+
+    <div class="filter-row" id="filterRow">
+      <button class="filter-chip active" data-filter="all">All</button>
+      <button class="filter-chip" data-filter="pain">Pain Relief</button>
+      <button class="filter-chip" data-filter="vitamins">Vitamins</button>
+      <button class="filter-chip" data-filter="baby">Baby Care</button>
+      <button class="filter-chip" data-filter="skin">Skin Care</button>
+      <button class="filter-chip" data-filter="diabetic">Diabetic Care</button>
+      <button class="filter-chip" data-filter="firstaid">First Aid</button>
+    </div>
+
+    <div class="products-grid" id="productsGrid"><!-- injected by JS --></div>
+  </div>
+</section>
+
+<!-- ============ WHY US ============ -->
+<section id="why">
+  <div class="wrap why-grid">
+    <div class="reveal">
+      <span class="eyebrow">Why Sehat Care</span>
+      <h2>A pharmacy that actually knows the street it's on.</h2>
+      <div class="why-list">
+        <div class="why-item">
+          <div class="why-num">01</div>
+          <div><h4>Right where you already are</h4><p>Directly opposite Standard High School, on the Tench Bazar crossing — no detours needed.</p></div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">02</div>
+          <div><h4>Nothing counterfeit, ever</h4><p>Every medicine is sourced from authorized distributors and checked before it reaches the shelf.</p></div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">03</div>
+          <div><h4>A pharmacist, not just a cashier</h4><p>Ask questions at the counter — dosage, interactions, what to pick for a child versus an adult.</p></div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">04</div>
+          <div><h4>Fast when it's urgent</h4><p>Emergency essentials stocked around the clock, with delivery that doesn't make you wait till morning.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual reveal">
+      <div class="stat-block">
+        <div><b>3,200+</b><span>MEDICINES STOCKED</span></div>
+        <div><b>7-1AM</b><span>DAILY, NO OFF DAYS</span></div>
+        <div><b>25 min</b><span>AVG DELIVERY TIME</span></div>
+        <div><b>100%</b><span>GENUINE SOURCING</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOCATION ============ -->
+<section id="location" style="background:var(--mint);">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Find us</span>
+      <h2>Opposite Standard High School, Tench Bazar.</h2>
+      <p>Right on the crossing — if you can see the school gate, you can see us across the road.</p>
+    </div>
+    <div class="location-grid">
+      <div class="loc-card reveal">
+        <div id="status-pill" class="open"><i></i><span id="status-text">Checking hours…</span></div>
+        <h3>Sehat Care Pharmacy</h3>
+        <div class="loc-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div><b>Address</b><span>Standard High School Road, Mughlabad, Tench Bazar, Rawalpindi</span></div>
+        </div>
+        <div class="loc-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <div><b>Phone / WhatsApp</b><span>+92 300 1234567</span></div>
+        </div>
+        <div class="loc-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <div><b>Hours</b><span>Open every day, 7:00 AM – 1:00 AM</span></div>
+        </div>
+        <div class="loc-note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span><strong>Landmark:</strong> we're directly in front of Standard High School — cross over from the school side and we're the shop right on the corner.</span>
+        </div>
+        <a class="btn btn-primary" style="margin-top:20px;width:100%;" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Standard+High+School+Mughlabad+Tench+Bazar+Rawalpindi">Get Directions</a>
+      </div>
+      <div class="map-frame reveal">
+        <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=73.0234%2C33.5750%2C73.0434%2C33.5870&layer=mapnik&marker=33.5810%2C73.0334" loading="lazy" title="Map to Sehat Care Pharmacy, near Tench Bhatta, Rawalpindi"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section id="testimonials">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">From the neighbourhood</span>
+      <h2>What people around Tench Bazar say.</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Delivery reached before I finished my chai. Genuinely the fastest pharmacy service near the school crossing."</p>
+        <div class="testi-who"><div class="testi-avatar">A</div><div><b>Ayesha K.</b><span>Mughlabad</span></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p>"The pharmacist actually explained the dosage for my father's BP medicine instead of just handing it over. Rare these days."</p>
+        <div class="testi-who"><div class="testi-avatar">U</div><div><b>Usman R.</b><span>Tench Bazar</span></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Open till 1 AM saved us during a late-night fever emergency for our daughter. Can't thank this shop enough."</p>
+        <div class="testi-who"><div class="testi-avatar">S</div><div><b>Sana M.</b><span>Near Standard High School</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ORDER / CONTACT ============ -->
+<section id="order" class="order-section">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Place an order</span>
+      <h2>Send us your list — we'll have it ready.</h2>
+      <p style="color:rgba(255,255,255,0.75);">Fill the form or just tap the WhatsApp button with whatever's in your cart. Either way, we confirm within minutes.</p>
+    </div>
+    <div class="order-grid">
+      <form class="order-form reveal" id="orderForm">
+        <div class="field">
+          <label for="ofName">Full Name</label>
+          <input type="text" id="ofName" placeholder="Your name" required>
+        </div>
+        <div class="field">
+          <label for="ofPhone">Phone Number</label>
+          <input type="tel" id="ofPhone" placeholder="03XX XXXXXXX" required>
+        </div>
+        <div class="field">
+          <label for="ofAddress">Delivery Address</label>
+          <input type="text" id="ofAddress" placeholder="House / street, Mughlabad or Tench Bazar">
+        </div>
+        <div class="field">
+          <label for="ofNote">What do you need?</label>
+          <textarea id="ofNote" placeholder="List medicines, or describe your symptoms and we'll suggest options"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Send Order Request</button>
+        <div class="form-msg" id="formMsg"></div>
+      </form>
+
+      <div class="cart-panel reveal" id="cartPanel">
+        <h3>Your Order Slip</h3>
+        <div id="cart-items"><div class="cart-empty">No items yet — add medicines from the Medicines section above.</div></div>
+        <div class="cart-total"><span>Total</span><span id="cartTotal">Rs. 0</span></div>
+        <a href="#" class="wa-btn" id="waOrderBtn" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.85.5 3.58 1.36 5.07L2 22l5.19-1.44a9.87 9.87 0 0 0 4.85 1.27h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.06h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.11.86.83-3.03-.2-.31a8.13 8.13 0 0 1-1.26-4.35c0-4.5 3.66-8.16 8.16-8.16 2.18 0 4.22.85 5.76 2.39a8.1 8.1 0 0 1 2.39 5.76c0 4.51-3.66 8.16-8.08 8.16z"/></svg>
+          Send Order via WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">
+          <svg width="30" height="30" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="20" fill="#E8A33D"/><path d="M20 10V30M10 20H30" stroke="#153229" stroke-width="5" stroke-linecap="round"/></svg>
+          <b>Sehat Care Pharmacy</b>
+        </div>
+        <p style="font-size:13.5px;color:rgba(255,255,255,0.55);">Your neighbourhood pharmacy in Mughlabad, Tench Bazar — opposite Standard High School, open every day.</p>
+        <div class="socials" style="margin-top:18px;">
+          <a href="#" aria-label="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.85.5 3.58 1.36 5.07L2 22l5.19-1.44a9.87 9.87 0 0 0 4.85 1.27h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2z"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#products">Medicines</a></li>
+          <li><a href="#why">Why Us</a></li>
+          <li><a href="#location">Location</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Categories</h5>
+        <ul>
+          <li><a href="#products">Pain Relief</a></li>
+          <li><a href="#products">Vitamins</a></li>
+          <li><a href="#products">Baby Care</a></li>
+          <li><a href="#products">Diabetic Care</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li>+92 300 1234567</li>
+          <li>Mughlabad, Tench Bazar</li>
+          <li>Opposite Standard High School</li>
+          <li>Rawalpindi, Pakistan</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Sehat Care Pharmacy. All rights reserved.</span>
+      <span>Built with care for the Tench Bazar community.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+</button>
+
+<script>
+(function(){
+  // ---------- YEAR ----------
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ---------- HEADER SCROLL ----------
+  const header = document.getElementById('site-header');
+  const backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 30);
+    backTop.classList.toggle('show', window.scrollY > 600);
+  });
+  backTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+  // ---------- MOBILE MENU ----------
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // ---------- REVEAL ON SCROLL ----------
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.15});
+  revealEls.forEach(el => io.observe(el));
+
+  // ---------- OPEN / CLOSED STATUS (7AM - 1AM daily) ----------
+  const statusPill = document.getElementById('status-pill');
+  const statusText = document.getElementById('status-text');
+  function updateStatus(){
+    const now = new Date();
+    const h = now.getHours();
+    const isOpen = (h >= 7) || (h < 1); // open 7am to 1am next day
+    statusPill.classList.toggle('open', isOpen);
+    statusPill.classList.toggle('closed', !isOpen);
+    statusText.textContent = isOpen ? 'Open now · closes 1:00 AM' : 'Closed now · opens 7:00 AM';
+  }
+  updateStatus();
+  setInterval(updateStatus, 60000);
+
+  // ---------- PRODUCT CATALOG ----------
+  // Real photos hotlinked from Wikimedia Commons (free-licensed), one representative photo per category.
+  const CAT_IMG = {
+    pain:     'https://commons.wikimedia.org/wiki/Special:FilePath/Pills_in_blister_pack.jpg?width=400',
+    vitamins: 'https://commons.wikimedia.org/wiki/Special:FilePath/B_vitamin_supplement_tablets.jpg?width=400',
+    baby:     'https://commons.wikimedia.org/wiki/Special:FilePath/Baby_Formula_Powder_(50841930296).jpg?width=400',
+    skin:     'https://commons.wikimedia.org/wiki/Special:FilePath/Moisturizing_cream.jpg?width=400',
+    diabetic: 'https://commons.wikimedia.org/wiki/Special:FilePath/Glucometer01.JPG?width=400',
+    firstaid: 'https://commons.wikimedia.org/wiki/Special:FilePath/A-first-aid-kit.jpg?width=400'
+  };
+
+  const PRODUCTS = [
+    {id:'p1', name:'Panadol Extra (20 tabs)', cat:'pain', tag:'Pain Relief', price:120},
+    {id:'p2', name:'Brufen 400mg (10 tabs)', cat:'pain', tag:'Pain Relief', price:95},
+    {id:'p3', name:'Voltral Gel 30g', cat:'pain', tag:'Pain Relief', price:280},
+    {id:'p4', name:'Vitamin C 1000mg (30 tabs)', cat:'vitamins', tag:'Vitamins', price:450},
+    {id:'p5', name:'Vitamin D3 Sachets (6ct)', cat:'vitamins', tag:'Vitamins', price:520},
+    {id:'p6', name:'Multivitamin Syrup 200ml', cat:'vitamins', tag:'Vitamins', price:380},
+    {id:'p7', name:'Baby Formula Milk 400g', cat:'baby', tag:'Baby Care', price:1450},
+    {id:'p8', name:'Diapers Pack (Medium, 30ct)', cat:'baby', tag:'Baby Care', price:990},
+    {id:'p9', name:'Gripe Water 130ml', cat:'baby', tag:'Baby Care', price:210},
+    {id:'p10', name:'Sunblock SPF 50 50ml', cat:'skin', tag:'Skin Care', price:890},
+    {id:'p11', name:'Acne Cleanser Face Wash', cat:'skin', tag:'Skin Care', price:650},
+    {id:'p12', name:'Moisturizing Lotion 200ml', cat:'skin', tag:'Skin Care', price:540},
+    {id:'p13', name:'Glucometer Test Strips (25ct)', cat:'diabetic', tag:'Diabetic Care', price:1650},
+    {id:'p14', name:'Insulin Syringes (10ct)', cat:'diabetic', tag:'Diabetic Care', price:320},
+    {id:'p15', name:'Sugar-Free Sweetener (100ct)', cat:'diabetic', tag:'Diabetic Care', price:390},
+    {id:'p16', name:'First Aid Kit (Compact)', cat:'firstaid', tag:'First Aid', price:1250},
+    {id:'p17', name:'Antiseptic Solution 100ml', cat:'firstaid', tag:'First Aid', price:260},
+    {id:'p18', name:'Elastic Bandage Roll', cat:'firstaid', tag:'First Aid', price:150},
+  ];
+
+  const grid = document.getElementById('productsGrid');
+  function renderProducts(filter){
+    const list = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === filter);
+    grid.innerHTML = list.map(p => `
+      <div class="prod-card" data-id="${p.id}">
+        <div class="prod-icon"><img src="${CAT_IMG[p.cat]}" alt="${p.tag}" loading="lazy" onerror="this.parentElement.style.background='var(--mint)'; this.remove();"></div>
+        <span class="cat-tag">${p.tag}</span>
+        <h4>${p.name}</h4>
+        <div class="prod-bottom">
+          <span class="prod-price mono">Rs. ${p.price}</span>
+          <button class="add-btn" data-id="${p.id}" aria-label="Add ${p.name} to order">+</button>
+        </div>
+      </div>
+    `).join('');
+  }
+  renderProducts('all');
+
+  document.getElementById('filterRow').addEventListener('click', (e) => {
+    const chip = e.target.closest('.filter-chip');
+    if(!chip) return;
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    renderProducts(chip.dataset.filter);
+  });
+
+  // ---------- CART (in-memory, no localStorage per platform rules) ----------
+  let cart = {}; // id -> qty
+
+  function addToCart(id){
+    cart[id] = (cart[id] || 0) + 1;
+    renderCart();
+    const btn = document.querySelector(`.add-btn[data-id="${id}"]`);
+    if(btn){
+      btn.classList.add('added');
+      btn.textContent = '✓';
+      setTimeout(() => { btn.classList.remove('added'); btn.textContent = '+'; }, 700);
+    }
+  }
+
+  function removeFromCart(id){
+    delete cart[id];
+    renderCart();
+  }
+
+  grid.addEventListener('click', (e) => {
+    const btn = e.target.closest('.add-btn');
+    if(!btn) return;
+    addToCart(btn.dataset.id);
+  });
+
+  const cartItemsEl = document.getElementById('cart-items');
+  const cartTotalEl = document.getElementById('cartTotal');
+  const cartCountEl = document.getElementById('cartCount');
+  const waOrderBtn = document.getElementById('waOrderBtn');
+  const PHARMACY_WHATSAPP = '923001234567'; // TODO: replace with real WhatsApp number
+
+  function renderCart(){
+    const ids = Object.keys(cart);
+    let total = 0, count = 0;
+    if(ids.length === 0){
+      cartItemsEl.innerHTML = '<div class="cart-empty">No items yet — add medicines from the Medicines section above.</div>';
+    } else {
+      cartItemsEl.innerHTML = ids.map(id => {
+        const p = PRODUCTS.find(x => x.id === id);
+        const qty = cart[id];
+        total += p.price * qty;
+        count += qty;
+        return `<div class="cart-line">
+          <span>${p.name} × ${qty}</span>
+          <span style="display:flex;align-items:center;gap:10px;">
+            <span class="mono">Rs. ${p.price * qty}</span>
+            <button data-id="${id}" aria-label="Remove ${p.name}">✕</button>
+          </span>
+        </div>`;
+      }).join('');
+    }
+    cartTotalEl.textContent = 'Rs. ' + total;
+    cartCountEl.textContent = count;
+
+    const lines = ids.map(id => {
+      const p = PRODUCTS.find(x => x.id === id);
+      return `- ${p.name} x${cart[id]} (Rs. ${p.price * cart[id]})`;
+    }).join('%0A');
+    const msg = ids.length
+      ? `Assalam-o-Alaikum, I'd like to order:%0A${lines}%0A%0ATotal: Rs. ${total}%0APlease confirm availability and delivery time.`
+      : `Assalam-o-Alaikum, I'd like to ask about medicine availability at Sehat Care Pharmacy.`;
+    waOrderBtn.href = `https://wa.me/${PHARMACY_WHATSAPP}?text=${msg}`;
+  }
+  renderCart();
+
+  cartItemsEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-id]');
+    if(!btn) return;
+    removeFromCart(btn.dataset.id);
+  });
+
+  document.getElementById('cartToggle').addEventListener('click', () => {
+    document.getElementById('order').scrollIntoView({behavior:'smooth'});
+  });
+
+  // ---------- HERO SEARCH ----------
+  const heroSearch = document.getElementById('heroSearch');
+  const suggestBox = document.getElementById('search-suggest');
+  function runSearch(){
+    const q = heroSearch.value.trim().toLowerCase();
+    suggestBox.innerHTML = '';
+    if(q.length < 2) return;
+    const matches = PRODUCTS.filter(p => p.name.toLowerCase().includes(q)).slice(0,5);
+    if(matches.length === 0){
+      suggestBox.innerHTML = '<div class="sr-item">No matches — try another name, or ask us on WhatsApp.</div>';
+      return;
+    }
+    suggestBox.innerHTML = matches.map(p => `
+      <div class="sr-item" data-id="${p.id}"><span>${p.name}</span><span class="mono">Rs. ${p.price}</span></div>
+    `).join('');
+  }
+  heroSearch.addEventListener('input', runSearch);
+  document.getElementById('heroSearchBtn').addEventListener('click', () => {
+    document.getElementById('products').scrollIntoView({behavior:'smooth'});
+  });
+  suggestBox.addEventListener('click', (e) => {
+    const item = e.target.closest('.sr-item[data-id]');
+    if(!item) return;
+    addToCart(item.dataset.id);
+    document.getElementById('order').scrollIntoView({behavior:'smooth'});
+  });
+
+  // ---------- ORDER FORM ----------
+  const orderForm = document.getElementById('orderForm');
+  const formMsg = document.getElementById('formMsg');
+  orderForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('ofName').value.trim();
+    const phone = document.getElementById('ofPhone').value.trim();
+    const address = document.getElementById('ofAddress').value.trim();
+    const note = document.getElementById('ofNote').value.trim();
+
+    if(!name || !phone){
+      formMsg.textContent = 'Please fill in your name and phone number.';
+      formMsg.style.color = '#F3B5AE';
+      return;
+    }
+    if(!/^[0-9+\s-]{7,15}$/.test(phone)){
+      formMsg.textContent = "That phone number doesn't look right — please double-check it.";
+      formMsg.style.color = '#F3B5AE';
+      return;
+    }
+
+    const cartIds = Object.keys(cart);
+    const cartLines = cartIds.map(id => {
+      const p = PRODUCTS.find(x => x.id === id);
+      return `- ${p.name} x${cart[id]}`;
+    }).join('%0A');
+
+    const msg = `Assalam-o-Alaikum, I'd like to place an order.%0AName: ${name}%0APhone: ${phone}%0AAddress: ${address || 'Will share on WhatsApp'}%0ANeeds: ${note || 'See items below'}%0A${cartLines ? '%0AItems:%0A'+cartLines : ''}`;
+    window.open(`https://wa.me/${PHARMACY_WHATSAPP}?text=${msg}`, '_blank');
+
+    formMsg.textContent = 'Opening WhatsApp with your order details — just hit send there.';
+    formMsg.style.color = '#EAD9B8';
+    orderForm.reset();
+  });
+
+})();
+</script>
+</body>
+</html>
